@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08151c">
+  <meta name="description" content="沿着 2015—2026 年的 40 项研究与技术报告，了解视频生成、潜空间预测、交互式环境和具身仿真。含动作条件演示、技术路线对照、数据与评测方法。">
+  <meta property="og:title" content="视频世界模型 · 技术演进图谱">
+  <meta property="og:description" content="如果改变动作，未来会怎样？从预测下一帧，到用世界模型做决策。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+  <title>视频世界模型技术演进图谱 · 2015–2026</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="atlas.js" defer></script>
+  <script src="main.js" defer></script>
+  <script src="junction.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+  <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="bend" viewBox="0 0 24 24"><path d="M6 20v-7q0-6 6-6h8m-5-5 5 5-5 5"/></symbol>
+  <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.49.06-.48.06-.48.8.05 1.22.82 1.22.82.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.68 7.68 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.88 3.74-3.66 3.94.29.25.54.74.54 1.49v2.31c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+</svg>
+<a href="#history" class="skip">跳到发展历程</a>
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="brand" href="#home"><img src="mark.svg" alt="" width="34" height="31">WM Atlas</a>
+    <nav aria-label="章节导航" id="sections">
+      <a href="#history">发展历程</a><a href="#routes">技术路线</a><a href="#training">数据与训练</a><a href="#evaluation">评测方法</a><a href="#library">文献索引</a>
+    </nav>
+    <a class="repo" href="https://github.com/jiangenhua/video-world-model-roadmap" target="_blank" rel="noopener noreferrer" aria-label="GitHub 项目仓库"><svg><use href="#github"/></svg><span>GitHub</span><svg><use href="#ext"/></svg></a>
+    <button id="toggle" type="button" aria-expanded="false" aria-controls="sections" aria-label="打开导航"><i></i><i></i></button>
+  </div>
+</header>
+<main id="home">
+  <section class="cover" aria-labelledby="title">
+    <div class="wrap cover-layout">
+      <div class="cover-text">
+        <div class="cover-meta mono"><i></i> VIDEO WORLD MODELS <b>/</b> 2015–2026</div>
+        <h1 id="title">视频世界模型<span>技术演进图谱</span></h1>
+        <p>同一个路口，三秒后会看到什么？<br>沿着 40 项代表性工作，了解模型如何从视频中学习环境的变化规律，推演不同动作的后果。</p>
+        <div class="links"><a class="primary" href="#history">探索发展历程<svg class="down"><use href="#arrow"/></svg></a>
+          <a href="#library">查阅文献<svg><use href="#arrow"/></svg></a></div>
+      </div>
+      <figure class="sim">
+        <div class="scene">
+          <canvas id="junction" width="1600" height="1012" role="img" aria-label="同一辆车从夜间路口出发，青色轨迹表示选中动作对应的未来位置。"></canvas>
+        </div>
+        <div class="sim-ui">
+          <div class="actions" role="group" aria-label="选择路口的预设转向动作">
+            <button type="button" data-turn="left" aria-pressed="false"><svg class="flip"><use href="#bend"/></svg>左转</button>
+            <button type="button" data-turn="straight" aria-pressed="false"><svg class="up"><use href="#arrow"/></svg>直行</button>
+            <button type="button" data-turn="right" aria-pressed="true"><svg><use href="#bend"/></svg>右转</button>
+          </div>
+          <figcaption>动作条件示意 · 预设轨迹</figcaption>
+          <span class="sr" id="scene-state" role="status"></span>
+        </div>
+      </figure>
+    </div>
+  </section>
+  <section class="wrap block" id="history">
+    <div class="head">
+      <div><div class="section-tag">01<span></span> TIMELINE</div><h2>发展历程</h2></div>
+      <p>按研究重心划分为五个阶段，各条路线持续并行发展。</p>
+    </div>
+    <div role="tablist" class="periods" id="period-tabs" aria-label="查看发展阶段"></div>
+    <div id="period-panel" class="era" role="tabpanel" tabindex="0"></div>
+  </section>
+  <section class="tint" id="routes">
+    <div class="wrap block">
+      <div class="head"><div><div class="section-tag">02<span></span> APPROACHES</div><h2>四条技术路线</h2></div>
+        <p>从视频学习环境如何变化，预测目标可以是画面、内部状态或行动的后果。同一个模型可能跨越多条路线。</p></div>
+      <div class="tracks" role="tablist" id="track-tabs" aria-label="选择要了解的技术路线"></div>
+      <div id="track-panel" class="route-body" role="tabpanel" tabindex="0">
+        <div class="process" id="process"></div>
+        <div class="route-explanation" id="explanation"></div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block" id="training">
+    <div class="head"><div><div class="section-tag">03<span></span> LEARNING</div><h2>数据与训练</h2></div>
+      <p>同样一段视频，是否记录了动作、能否反复试验，会改变模型可以学到的内容。</p></div>
+    <div class="columns">
+      <div class="steps">
+        <article>
+          <span class="step-index">01</span><div><h3>观察视频，学习变化规律</h3>
+          <p>从通用视频中预测被遮挡的内容或未来片段，学习运动和物体关系。缺少动作记录时，模型可以尝试推断隐含动作，但这些变量未必对应真实的控制指令。</p>
+          <div class="refs" data-refs="vjepa,genie"></div></div>
+        </article>
+        <article><span class="step-index">02</span><div><h3>对齐动作，学习操作的后果</h3>
+          <p>把视频帧与按键、车辆控制量或机器人关节轨迹按时间戳配对。给定相同的初始观测，比较不同动作所对应的未来状态。</p>
+          <div class="refs" data-refs="gaia,vjepa2"></div></div>
+        </article>
+        <article><span class="step-index">03</span><div><h3>多步推演，接入决策循环</h3>
+          <p>在模型中推演多种行动，比较目标距离或累计奖励。执行选定动作后，用新的真实观察修正状态，再做下一次预测。</p>
+          <div class="refs" data-refs="planet,dreamer4"></div></div>
+        </article>
+        <a class="dataset" href="https://jiangenhua.github.io/video-world-model-survey/" target="_blank" rel="noopener noreferrer">延伸阅读 · 视频世界模型开源数据集调研 <svg><use href="#ext"/></svg></a>
+      </div>
+      <figure class="case">
+        <figcaption><b>V-JEPA 2</b><span>训练案例 / 2025</span></figcaption>
+        <h3>从看视频到规划抓取</h3>
+        <div class="sample-row">
+          <div class="mini-diagram" id="clips" aria-hidden="true"></div>
+          <div><div class="big">超过 <strong>100 万</strong> 小时</div><p>用互联网视频和图像预训练，学习预测缺失的视觉特征。</p></div>
+        </div>
+        <div class="sample-row">
+          <div class="mini-diagram" id="hand" aria-hidden="true"></div>
+          <div><div class="big">少于 <strong>62</strong> 小时</div><p>接入 DROID 机器人视频与动作记录，训练动作条件模型 V-JEPA 2-AC。</p></div>
+        </div>
+        <p class="case-foot">两个时长分别描述预训练与动作条件后训练的数据规模。研究团队用目标图像引导机械臂完成抓取与放置。</p>
+        <div data-refs="vjepa2" data-label="查看原论文" class="refs"></div>
+      </figure>
+    </div>
+  </section>
+  <section class="shade" id="evaluation">
+    <div class="wrap block">
+      <div class="head"><div><div class="section-tag">04<span></span> EVALUATION</div><h2>怎样检验预测是否可靠？</h2></div>
+        <p>沿着从观看到执行的过程，区分五种评测问题。画面越逼真，未必越能帮助决策。</p></div>
+      <div class="checks">
+        <div><span>01</span><h3>画面质量</h3><p>车辆在连续画面中会闪烁、变色或改变形状吗？</p><div data-refs="vbench" class="refs"></div></div>
+        <div><span>02</span><h3>物理合理性</h3><p>物体被推、发生接触或受到遮挡时，运动结果合理吗？</p><div data-refs="wmb" class="refs"></div></div>
+        <div><span>03</span><h3>动作响应</h3><p>输入从直行切换为左转，后续画面是否及时跟随？</p><div data-refs="wbench" class="refs"></div></div>
+        <div><span>04</span><h3>长期一致性</h3><p>绕街区一圈回到原点，路牌和建筑还在原来的位置吗？</p><div data-refs="worldplay,reworld" class="refs"></div></div>
+        <div><span>05</span><h3>决策与执行</h3><p>由视频推回的动作能否在独立环境中执行并完成任务？</p><div data-refs="robowm" class="refs"></div></div>
+      </div>
+      <div class="finding">
+        <div class="numbers"><div><b>289</b>测试案例</div><div><b>1,058</b>交互轮次</div><div><b>20</b>参评模型</div></div>
+        <p><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2605.25874">WBench <svg><use href="#ext"/></svg></a> 从视频质量、设定遵循、交互遵循、一致性和物理合理性五个维度评测。论文报告，没有一个参评模型在全部维度上都表现突出。</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block" id="library">
+    <div class="head"><div><div class="section-tag">05<span></span> REFERENCES</div><h2>文献索引 <small id="count" aria-live="polite">40</small></h2></div>
+      <label class="search"><svg><use href="#lens"/></svg><input type="search" id="search" placeholder="搜索名称、年份或关键词" aria-label="按名称、年份或关键词搜索"></label></div>
+    <div class="library-actions"><div id="topics" aria-label="筛选文献主题" role="group"></div><button id="order" type="button"><span>从早到晚</span><svg class="down"><use href="#arrow"/></svg></button></div>
+    <div id="results"></div>
+    <div class="no-match" hidden>没有匹配的文献，请更换关键词或筛选主题。</div>
+    <button id="more" type="button" aria-controls="results"></button>
+    <p class="methodology">选取 2015–2026 年的研究与技术报告，按首次公开时间编排。文献可归入多个主题，链接指向论文或官方说明。交通场景为预设路径的概念演示。</p>
+  </section>
+  <noscript>请启用 JavaScript 查看路口演示、技术图谱和文献索引。</noscript>
+</main>
+<footer class="foot"><div class="wrap">
+  <a class="brand" href="#home"><img src="mark.svg" alt="" width="28" height="26">WM Atlas</a>
+  <a href="https://github.com/jiangenhua/video-world-model-roadmap" target="_blank" rel="noopener noreferrer">GitHub <svg><use href="#ext"/></svg></a>
+  <a href="#home">返回顶部 <svg class="up"><use href="#arrow"/></svg></a>
+</div></footer>
+</body>
+</html>
